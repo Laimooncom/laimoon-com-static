@@ -1,0 +1,85 @@
+{
+  "CallerReference": "laimoon-static-site-2026-05-18-1431",
+  "Comment": "laimoon.com static site on S3 with .htaccess-compatible redirects",
+  "Enabled": true,
+  "IsIPV6Enabled": true,
+  "PriceClass": "PriceClass_100",
+  "HttpVersion": "http2",
+  "Aliases": {
+    "Quantity": 2,
+    "Items": [
+      "laimoon.com",
+      "www.laimoon.com"
+    ]
+  },
+  "Origins": {
+    "Quantity": 1,
+    "Items": [
+      {
+        "Id": "S3-laimoon-static-site",
+        "DomainName": "laimoon-static-site.s3.eu-west-1.amazonaws.com",
+        "OriginAccessControlId": "EDE17EVCEW5OF",
+        "ConnectionAttempts": 3,
+        "ConnectionTimeout": 10,
+        "S3OriginConfig": {
+          "OriginAccessIdentity": ""
+        }
+      }
+    ]
+  },
+  "DefaultCacheBehavior": {
+    "TargetOriginId": "S3-laimoon-static-site",
+    "ViewerProtocolPolicy": "redirect-to-https",
+    "Compress": true,
+    "AllowedMethods": {
+      "Quantity": 3,
+      "Items": [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "CachedMethods": {
+        "Quantity": 2,
+        "Items": [
+          "GET",
+          "HEAD"
+        ]
+      }
+    },
+    "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+    "FunctionAssociations": {
+      "Quantity": 1,
+      "Items": [
+        {
+          "FunctionARN": "arn:aws:cloudfront::112922418314:function/laimoon-static-redirects",
+          "EventType": "viewer-request"
+        }
+      ]
+    },
+    "TrustedSigners": {
+      "Enabled": false,
+      "Quantity": 0
+    },
+    "TrustedKeyGroups": {
+      "Enabled": false,
+      "Quantity": 0
+    }
+  },
+  "DefaultRootObject": "index.html",
+  "CustomErrorResponses": {
+    "Quantity": 0
+  },
+  "Restrictions": {
+    "GeoRestriction": {
+      "RestrictionType": "none",
+      "Quantity": 0
+    }
+  },
+  "ViewerCertificate": {
+    "ACMCertificateArn": "arn:aws:acm:us-east-1:112922418314:certificate/510c2bfd-fdb3-468d-b218-d247aaffb7f8",
+    "SSLSupportMethod": "sni-only",
+    "MinimumProtocolVersion": "TLSv1.2_2021",
+    "Certificate": "arn:aws:acm:us-east-1:112922418314:certificate/510c2bfd-fdb3-468d-b218-d247aaffb7f8",
+    "CertificateSource": "acm"
+  }
+}

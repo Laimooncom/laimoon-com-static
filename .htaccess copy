@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Redirect specific paths to include trailing slash
+RewriteRule ^about$ /about/ [R=301,L]
+RewriteRule ^contents/faq$ /contents/faq/ [R=301,L]
+RewriteRule ^page/privacy-policy$ /page/privacy-policy/ [R=301,L]
+RewriteRule ^page/terms-of-use$ /page/terms-of-use/ [R=301,L]
+
+# Serve local directories directly (no redirect)
+RewriteRule ^about(/.*)?$ - [L]
+RewriteRule ^contents(/.*)?$ - [L]
+RewriteRule ^page(/.*)?$ - [L]
+
+# Only redirect if the requested file or directory doesn't exist locally
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect to https://courses.laimoon.com only for non-existent paths
+RewriteRule ^$ https://courses.laimoon.com [R=301,L]
+RewriteRule ^(.*)$ https://courses.laimoon.com/$1 [R=301,L] 
